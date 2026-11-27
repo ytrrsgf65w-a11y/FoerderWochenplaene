@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f67">
+  <title>Förderwochenpläne – Vorschau</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#182533;background:#eef3f8;font-synthesis:none;text-rendering:optimizeLegibility;--blue:#174f7a;--blue-dark:#123c5f;--line:#d6e0e9;--muted:#5e6d7b;--green:#14734b;--amber:#8b5a00;--surface:#fff}
+    *{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8a72e;outline-offset:2px}
+    .shell{max-width:1500px;margin:auto;padding:24px}.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.eyebrow{margin:0 0 4px;color:var(--blue);font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;margin:0}.header-actions,.toolbar,.card-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .button{border:1px solid #b9c9d6;background:#fff;color:#203243;border-radius:10px;padding:10px 14px;font-weight:700;min-height:44px}.button:hover{background:#f5f8fb}.button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.button.primary:hover{background:var(--blue-dark)}.button.subtle{background:transparent}.button.danger{color:#9e3030}
+    .toolbar{background:var(--surface);padding:16px;border:1px solid var(--line);border-radius:16px;margin-bottom:18px;box-shadow:0 5px 18px #233d5210}.field{display:grid;gap:5px;font-weight:700;font-size:.9rem}.field select,.field input,.form-control{border:1px solid #bac8d4;border-radius:9px;padding:10px 12px;min-height:44px;background:white;color:inherit}.field select,.field input{min-width:170px}.week-label{color:var(--muted);font-size:.9rem;margin:0 0 18px}.notice{background:#fff8e6;border:1px solid #f0d894;border-radius:10px;padding:11px 14px;margin-bottom:16px;color:#604600;font-size:.9rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #233d520b;min-width:0}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.student-name{font-size:1.35rem;margin:0 0 3px}.class-name{color:var(--muted);font-size:.92rem}.progress-label{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:700;margin:18px 0 7px}.progress-track{height:13px;border-radius:99px;background:#e4ebf1;overflow:hidden}.progress-fill{height:100%;background:#20a06a;border-radius:inherit;transition:width .2s ease}.progress-fill.none{background:#9eabb7}.task-list{display:grid;gap:10px;margin:17px 0}.task{padding:12px;border:1px solid #e1e8ee;border-radius:11px;background:#fbfcfd}.task-top{display:flex;align-items:flex-start;gap:10px}.task-check{width:22px;height:22px;accent-color:var(--green);flex:none;margin:1px 0 0}.task-main{flex:1;min-width:0}.task-subject{font-size:.78rem;text-transform:uppercase;letter-spacing:.035em;font-weight:800;color:var(--blue);margin:0 0 3px}.task-description{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.task.completed .task-description{text-decoration:line-through;color:var(--muted)}.grade-row{border-top:1px solid #e1e8ee;margin-top:10px;padding-top:9px;display:flex;align-items:center;gap:8px}.grade-row label{font-size:.82rem;color:var(--muted);font-weight:700}.grade-input{width:100px;border:1px solid #c5d0da;border-radius:7px;padding:6px 8px}.empty-tasks{color:var(--muted);padding:8px 0}.card-actions{border-top:1px solid #e8edf1;padding-top:13px;margin-top:8px}.card-actions .button{font-size:.88rem;padding:8px 11px;min-height:40px}
+    .empty{background:#fff;border:1px dashed #afbfcc;border-radius:16px;padding:48px 20px;text-align:center;max-width:680px;margin:7vh auto}.empty h2{margin-top:0}.empty p{color:var(--muted);line-height:1.5}.footer-note{text-align:center;color:var(--muted);font-size:.8rem;margin:28px 0 8px}
+    dialog{border:0;border-radius:16px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 70px #10273e40}dialog::backdrop{background:#11283c99}.dialog-inner{padding:22px}.dialog-inner h2{margin:0 0 18px}.form-grid{display:grid;gap:14px}.form-grid label{display:grid;gap:6px;font-weight:700}.form-grid input,.form-grid select,.form-grid textarea{border:1px solid #bac8d4;border-radius:9px;padding:10px 12px;width:100%}.form-grid textarea{min-height:105px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+    .beamer .shell{max-width:1800px;padding:30px}.beamer .card{padding:24px}.beamer .student-name{font-size:1.65rem}.beamer .task-description{font-size:1.08rem}.beamer .task{padding:15px}.beamer .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}.beamer .management-only{display:none!important}.beamer .progress-track{height:18px}.beamer .week-label{font-size:1.05rem}
+    @media(max-width:700px){.shell{padding:14px}.header{align-items:flex-start;flex-direction:column}.toolbar{align-items:stretch}.toolbar .field{flex:1}.field select,.field input{min-width:0;width:100%}.toolbar>.button{flex:1}.card{padding:15px}}
+    @media print{body{background:white}.shell{max-width:none;padding:0}.toolbar,.header-actions,.management-only,.footer-note{display:none!important}.grid{grid-template-columns:repeat(2,1fr)}.card{box-shadow:none;break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="header">
+      <div><p class="eyebrow">Wochenarbeitsplan · Vorschau</p><h1>Förderwochenpläne</h1></div>
+      <div class="header-actions">
+        <button class="button" id="grades-toggle" type="button" aria-pressed="false">Bewertungen einblenden</button>
+        <button class="button" id="beam-toggle" type="button" aria-pressed="false">Beameransicht</button>
+      </div>
+    </header>
+    <div class="notice"><strong>Testversion:</strong> Daten werden nur in diesem Browser gespeichert. Bitte zunächst ausschließlich mit Beispieldaten testen.</div>
+    <section class="toolbar" aria-label="Wochenplan filtern und verwalten">
+      <label class="field">Klasse<select id="class-filter"><option value="all">Alle Klassen</option></select></label>
+      <label class="field">Woche<input id="week-picker" type="week"></label>
+      <button class="button primary" id="add-class" type="button">＋ Klasse</button>
+      <button class="button" id="add-student" type="button">＋ Schüler:in</button>
+      <button class="button" id="finish-week" type="button">Woche abschließen</button>
+      <button class="button" id="export" type="button">Excel-CSV exportieren</button>
+    </section>
+    <p class="week-label" id="week-label" aria-live="polite"></p>
+    <section id="student-grid" class="grid" aria-label="Schüler:innen und Aufgaben"></section>
+    <p class="footer-note">Vorschauversion · Export erstellt eine CSV-Datei, die sich mit Excel öffnen lässt.</p>
+  </main>
+  <dialog id="editor" aria-labelledby="dialog-title"><div class="dialog-inner"><h2 id="dialog-title"></h2><form id="editor-form" class="form-grid"></form></div></dialog>
+  <script>
+    (() => {
+      const STORAGE_KEY = "foerderwochenplaene-preview-v1";
+      const state = loadState();
+      const grid = document.querySelector("#student-grid");
+      const filter = document.querySelector("#class-filter");
+      const weekPicker = document.querySelector("#week-picker");
+      const dialog = document.querySelector("#editor");
+      const form = document.querySelector("#editor-form");
+      let gradesVisible = false;
+
+      function loadState(){
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (parsed && Array.isArray(parsed.classes) && Array.isArray(parsed.students) && Array.isArray(parsed.tasks)) return parsed;
+        } catch (error) { console.warn("Gespeicherte Vorschau-Daten konnten nicht gelesen werden.", error); }
+        return {classes:[],students:[],tasks:[],closedWeeks:[]};
+      }
+      function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      function id(){ return globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(16).slice(2)}`; }
+      function esc(value){ return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char])); }
+      function currentIsoWeek(date = new Date()){
+        const d = new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+        d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+        const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
+        const week = Math.ceil((((d-yearStart)/86400000)+1)/7);
+        return `${d.getUTCFullYear()}-W${String(week).padStart(2,"0")}`;
+      }
+      function weekDates(week){
+        const match = /^(\d{4})-W(\d{2})$/.exec(week);
+        if(!match) return "";
+        const year = Number(match[1]), number = Number(match[2]);
+        const jan4 = new Date(Date.UTC(year,0,4));
+        const monday = new Date(jan4);
+        monday.setUTCDate(jan4.getUTCDate()-((jan4.getUTCDay()+6)%7)+(number-1)*7);
+        const sunday = new Date(monday); sunday.setUTCDate(monday.getUTCDate()+6);
+        const fmt = date => new Intl.DateTimeFormat("de-DE",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"}).format(date);
+        return `${fmt(monday)} – ${fmt(sunday)}`;
+      }
+      function updateClassFilter(){
+        const previous = filter.value || "all";
+        filter.innerHTML = '<option value="all">Alle Klassen</option>' + state.classes.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+        filter.value = state.classes.some(c=>c.id===previous) ? previous : "all";
+      }
+      function render(){
+        updateClassFilter();
+        const week = weekPicker.value;
+        document.querySelector("#week-label").textContent = `${weekDates(week)}${state.closedWeeks.includes(week) ? " · Woche abgeschlossen" : ""}`;
+        document.querySelector("#finish-week").textContent = state.closedWeeks.includes(week) ? "Woche wieder öffnen" : "Woche abschließen";
+        const students = state.students.filter(s=>filter.value==="all" || s.classId===filter.value);
+        if(!students.length){
+          grid.className = "";
+          grid.innerHTML = `<section class="empty"><h2>${state.classes.length ? "Keine Schüler:innen in dieser Ansicht" : "Starte mit deiner ersten Klasse"}</h2><p>${state.classes.length ? "Wähle eine andere Klasse oder lege eine:n Schüler:in an." : "Lege eine Klasse an und füge anschließend Schüler:innen hinzu. Danach kannst du pro Kind die Wochenaufgaben eintragen."}</p><button class="button primary" type="button" data-action="${state.classes.length ? "student" : "class"}">${state.classes.length ? "＋ Schüler:in anlegen" : "＋ Klasse anlegen"}</button></section>`;
+          return;
+        }
+        grid.className = "grid";
+        grid.innerHTML = students.map(student=>{
+          const tasks = state.tasks.filter(t=>t.studentId===student.id && t.week===week);
+          const done = tasks.filter(t=>t.completed).length;
+          const percent = tasks.length ? Math.round(done/tasks.length*100) : 0;
+          const klass = state.classes.find(c=>c.id===student.classId);
+          return `<article class="card" aria-label="Wochenplan für ${esc(student.name)}">
+            <div class="card-head"><div><h2 class="student-name">${esc(student.name)}</h2><span class="class-name">${esc(klass?.name || "Ohne Klasse")}</span></div></div>
+            <div class="progress-label"><span>Fortschritt</span><span>${done} von ${tasks.length} · ${percent}%</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Fortschritt ${esc(student.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><div class="progress-fill ${percent===0?"none":""}" style="width:${percent}%"></div></div>
+            <div class="task-list">${tasks.length ? tasks.map(task=>`<div class="task ${task.completed?"completed":""}">
+              <div class="task-top"><input class="task-check" type="checkbox" data-action="toggle-task" data-id="${esc(task.id)}" aria-label="${task.completed?"Als offen markieren":"Als erledigt markieren"}: ${esc(task.description)}" ${task.completed?"checked":""}>
+              <div class="task-main"><p class="task-subject">${esc(task.subject)}</p><p class="task-description">${esc(task.description)}</p></div>
+              <button class="button subtle management-only" type="button" data-action="edit-task" data-id="${esc(task.id)}" aria-label="Aufgabe bearbeiten">✎</button></div>
+              ${gradesVisible?`<div class="grade-row"><label for="grade-${esc(task.id)}">Bewertung</label><input id="grade-${esc(task.id)}" class="grade-input" data-action="grade" data-id="${esc(task.id)}" type="text" maxlength="40" placeholder="z. B. ⭐ oder gut" value="${esc(task.grade)}"></div>`:""}
+            </div>`).join(""):`<p class="empty-tasks">Für diese Woche sind noch keine Aufgaben eingetragen.</p>`}</div>
+            <div class="card-actions management-only"><button class="button primary" type="button" data-action="add-task" data-id="${esc(student.id)}">＋ Aufgabe</button></div>
+          </article>`;
+        }).join("");
+      }
+      function openForm(title, fields, onSubmit){
+        document.querySelector("#dialog-title").textContent=title;
+        form.innerHTML=fields+`<div class="dialog-actions"><button class="button" type="button" data-cancel>Abbrechen</button><button class="button primary" type="submit">Speichern</button></div>`;
+        form.onsubmit=event=>{event.preventDefault(); const data=Object.fromEntries(new FormData(form)); onSubmit(data); dialog.close();};
+        form.querySelector("[data-cancel]").onclick=()=>dialog.close();
+        dialog.showModal(); form.querySelector("input,select,textarea")?.focus();
+      }
+      function newClass(){
+        openForm("Klasse anlegen",'<label>Klassenname<input name="name" required maxlength="40" placeholder="z. B. 3a"></label>',data=>{const name=String(data.name).trim();if(name)state.classes.push({id:id(),name});save();render();});
+      }
+      function newStudent(){
+        if(!state.classes.length){newClass();return;}
+        const options=state.classes.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+        openForm("Schüler:in anlegen",`<label>Name<input name="name" required maxlength="80" placeholder="Vorname oder Kürzel"></label><label>Klasse<select name="classId" required>${options}</select></label>`,data=>{const name=String(data.name).trim();if(name)state.students.push({id:id(),name,classId:String(data.classId)});save();render();});
+      }
+      function newTask(studentId, task){
+        const existing=task || {subject:"",description:"",grade:""};
+        openForm(task?"Aufgabe bearbeiten":"Aufgabe eintragen",`<label>Fach<input name="subject" required maxlength="50" placeholder="z. B. Deutsch" value="${esc(existing.subject)}"></label><label>Aufgabe<textarea name="description" required maxlength="1000" placeholder="Was soll erledigt werden?">${esc(existing.description)}</textarea></label>`,data=>{
+          const subject=String(data.subject).trim(), description=String(data.description).trim(); if(!subject||!description)return;
+          if(task){task.subject=subject;task.description=description;}else state.tasks.push({id:id(),studentId,week:weekPicker.value,subject,description,completed:false,grade:""});
+          save();render();
+        });
+      }
+      document.querySelector("#add-class").addEventListener("click",newClass);
+      document.querySelector("#add-student").addEventListener("click",newStudent);
+      filter.addEventListener("change",render);
+      weekPicker.addEventListener("change",render);
+      document.querySelector("#grades-toggle").addEventListener("click",event=>{gradesVisible=!gradesVisible;event.currentTarget.textContent=gradesVisible?"Bewertungen ausblenden":"Bewertungen einblenden";event.currentTarget.setAttribute("aria-pressed",String(gradesVisible));render();});
+      document.querySelector("#beam-toggle").addEventListener("click",async event=>{
+        document.body.classList.toggle("beamer");const active=document.body.classList.contains("beamer");event.currentTarget.textContent=active?"Beameransicht beenden":"Beameransicht";event.currentTarget.setAttribute("aria-pressed",String(active));
+        if(active&&document.documentElement.requestFullscreen){try{await document.documentElement.requestFullscreen();}catch(error){console.info("Vollbild wurde nicht aktiviert.",error);}}
+        else if(!active&&document.fullscreenElement){try{await document.exitFullscreen();}catch(error){console.info("Vollbild konnte nicht beendet werden.",error);}}
+      });
+      document.querySelector("#finish-week").addEventListener("click",()=>{const week=weekPicker.value;if(state.closedWeeks.includes(week))state.closedWeeks=state.closedWeeks.filter(w=>w!==week);else state.closedWeeks.push(week);save();render();});
+      document.querySelector("#export").addEventListener("click",()=>{
+        const header=["Klasse","Schüler:in","Woche","Zeitraum","Fach","Aufgabe","Erledigt","Bewertung"];
+        const rows=state.tasks.map(task=>{const student=state.students.find(s=>s.id===task.studentId);const klass=state.classes.find(c=>c.id===student?.classId);return [klass?.name||"",student?.name||"",task.week,weekDates(task.week),task.subject,task.description,task.completed?"Ja":"Nein",task.grade||""];});
+        const quote=value=>`"${String(value??"").replace(/"/g,'""')}"`;
+        const csv="\uFEFF"+[header,...rows].map(row=>row.map(quote).join(";")).join("\r\n");
+        const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const link=document.createElement("a");link.href=url;link.download="foerderwochenplaene.csv";link.click();URL.revokeObjectURL(url);
+      });
+      grid.addEventListener("click",event=>{
+        const button=event.target.closest("[data-action]");if(!button)return;
+        const action=button.dataset.action;
+        if(action==="class")newClass();
+        if(action==="student")newStudent();
+        if(action==="add-task")newTask(button.dataset.id);
+        if(action==="edit-task"){const task=state.tasks.find(t=>t.id===button.dataset.id);if(task)newTask(task.studentId,task);}
+      });
+      grid.addEventListener("change",event=>{
+        const target=event.target;
+        if(target.dataset.action==="toggle-task"){const task=state.tasks.find(t=>t.id===target.dataset.id);if(task){task.completed=target.checked;save();render();}}
+        if(target.dataset.action==="grade"){const task=state.tasks.find(t=>t.id===target.dataset.id);if(task){task.grade=target.value.trim();save();}}
+      });
+      weekPicker.value=currentIsoWeek();
+      render();
+    })();
+  </script>
+</body>
+</html>
