@@ -1,19 +1,22 @@
 # HTML-Vorschau testen
 
-Die interaktive, eigenständige Testversion liegt in [`preview.html`](preview.html). Du kannst die Datei herunterladen und direkt in einem aktuellen Browser öffnen – Node.js oder eine Installation sind für diese Vorschau nicht erforderlich.
+Die interaktive, eigenständige Testversion liegt in [`preview.html`](preview.html). Lade die Datei herunter und öffne sie in einem aktuellen Browser; Node.js ist dafür nicht nötig.
 
-## Was du ausprobieren kannst
+## Funktionen in der Vorschau
 
 - Klassen und Schüler:innen anlegen und nach Klasse filtern
-- Aufgaben für die ausgewählte Kalenderwoche und ein Fach eintragen und bearbeiten
-- Aufgaben abhaken und den Fortschritt pro Schüler:in beobachten
+- Aufgaben pro Fach und Kalenderwoche anlegen und bearbeiten
+- Bearbeitungsstand je Aufgabe auswählen: **Offen**, **Teilweise** oder **Erledigt**
+- Fortschrittsbalken beobachten (teilweise erledigte Aufgaben zählen als halbe Aufgabe)
+- Wochenkommentar je Schüler:in festhalten: Schwierigkeit, Rückmeldung, Abwesenheit und Absprachen
 - Bewertungen ein- und ausblenden
-- Eine Woche abschließen und bei Bedarf wieder öffnen
-- Eine CSV-Datei exportieren, die Excel öffnen kann
-- Die Beameransicht aktivieren (größere Darstellung, Verwaltungsschaltflächen ausgeblendet)
+- Kachel- und Hintergrundfarbe einstellen und auf Standard zurücksetzen
+- Beameransicht nutzen; Notizen und Verwaltungsfunktionen werden dabei ausgeblendet
+- Woche abschließen oder wieder öffnen
+- CSV-Datei mit Aufgaben, Status, Bewertungen und Kommentaren für Excel exportieren
 
-## Wichtig zu Speicherung und Datenschutz
+## Speicherung und Datenschutz
 
-Die Vorschau speichert ihre Testdaten im `localStorage` des gerade verwendeten Browsers. Es gibt keinen Server und die HTML-Datei überträgt diese Daten nicht an das Repository. Sie sind dadurch aber auch nicht automatisch auf anderen Geräten verfügbar und können beim Löschen der Browserdaten verloren gehen. Verwende zunächst ausschließlich erfundene Beispieldaten. Das Repository ist öffentlich; trage keine echten Schülernamen, Bewertungen oder sonstigen personenbezogenen Daten ein.
+Die Vorschau speichert Daten einschließlich Kommentaren und Bewertungen im `localStorage` des verwendeten Browsers. Es gibt keine Synchronisierung zwischen Geräten; beim Löschen der Browserdaten können die Daten verloren gehen. Verwende ausschließlich erfundene Beispieldaten. Das Repository ist öffentlich – echte Namen, Bewertungen, Abwesenheiten oder andere personenbezogene Schülerdaten gehören nicht in die Vorschau.
 
-Der Export ist in dieser Vorschau eine CSV-Datei (UTF-8 mit BOM und Semikolon), die sich in Excel öffnen lässt. Ein echter `.xlsx`-Export und eine gemeinsame, dauerhaft gesicherte Datenbank gehören zu einem späteren Entwicklungsschritt.
+Der Export ist eine UTF-8-CSV-Datei mit Semikolon als Trennzeichen, die Excel öffnen kann. Ein echter `.xlsx`-Export und eine gemeinsame, dauerhaft gesicherte Datenbank sind mögliche spätere Entwicklungsschritte.
